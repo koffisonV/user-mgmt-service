@@ -5,6 +5,7 @@ Microservice for managing user accounts and authentication.
 ## Overview
 
 The User Management Service is a secure, scalable microservice built to handle user-related operations including:
+
 - User registration and authentication
 - Profile management
 - Role-based access control
@@ -45,12 +46,14 @@ npm start
 
 ## API Documentation
 
-The service exposes RESTful endpoints for user management. For detailed API documentation, visit `/api-docs` after starting the service.
+The service exposes RESTful endpoints for user management.
 
 ## Configuration
 
 Key configurations can be adjusted through environment variables:
+
 - `PORT`: Server port (default: 3000)
-- `MONGODB_URI`: MongoDB connection string
+- `MONGODB_URI` (or `MONGO_URI`): MongoDB connection string – make sure a MongoDB instance is running and this points to it
 - `JWT_SECRET`: Secret key for JWT tokens
-- `SMTP_CONFIG`: Email service configuration
+
+> **Note:** The code accepts either `MONGO_URI` or `MONGODB_URI` for backwards compatibility. Ensure your `.env` file or deployment environment defines one of these and that the database server is accessible.
